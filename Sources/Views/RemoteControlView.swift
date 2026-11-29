@@ -143,7 +143,8 @@ struct RemoteControlView: View {
                 .accessibilityHidden(selectedTab != 1)
 
             // Marantz SACD 30n remote (github.com/mrnoh99/SACD30N, SACD30nKit).
-            SACD30nRemoteView()
+            // On iPad keep the remote clear of the title bar above and the floating panel below.
+            SACD30nRemoteView(wideInsets: EdgeInsets(top: 56, leading: 0, bottom: 64, trailing: 0))
                 .opacity(selectedTab == 2 ? 1 : 0)
                 .allowsHitTesting(selectedTab == 2)
                 .accessibilityHidden(selectedTab != 2)
