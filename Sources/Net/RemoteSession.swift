@@ -337,10 +337,6 @@ final class RemoteSession: ObservableObject {
             if let savedPIN = PairedPINStore.pin(for: playerID) {
                 needsPINEntry = false
                 authenticate(with: savedPIN)
-            } else if !triedFixedPIN {
-                triedFixedPIN = true
-                needsPINEntry = false
-                authenticate(with: Self.fixedPIN)
             } else {
                 needsPINEntry = true
                 status = .awaitingPIN
@@ -356,15 +352,8 @@ final class RemoteSession: ObservableObject {
                 status = .connected
                 requestLibrary()
             } else {
-                let failedPIN = pendingPIN
                 pendingPIN = nil
                 PairedPINStore.remove(for: playerID)
-                // A PIN saved before FWPlayer fixed its PIN: try the fixed one once first.
-                if !triedFixedPIN, failedPIN != Self.fixedPIN {
-                    triedFixedPIN = true
-                    authenticate(with: Self.fixedPIN)
-                    return
-                }
                 authError = result.message ?? "Incorrect PIN."
                 needsPINEntry = true
                 status = .awaitingPIN
@@ -421,10 +410,6 @@ final class RemoteSession: ObservableObject {
     }
 
     private var pendingPIN: String?
-    /// FWPlayer's fixed pairing PIN. Tried automatically before asking the user.
-    nonisolated static let fixedPIN = "4822"
-    /// Whether this session already tried `fixedPIN`, so a wrong PIN can't loop.
-    private var triedFixedPIN = false
 
     func togglePlayPause() { send(.togglePlayPause) }
     func cancelLoading() { send(.cancelLoading) }
