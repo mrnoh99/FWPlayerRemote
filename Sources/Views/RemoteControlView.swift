@@ -1,4 +1,5 @@
 import SwiftUI
+import SACD30nKit
 
 /// The remote control surface for a single FWPlayer: now-playing info, transport
 /// buttons, and the live queue. Sends commands over the network and reflects the
@@ -114,6 +115,7 @@ struct RemoteControlView: View {
     }
 
     private var screenTitle: String {
+        if selectedTab == 2 { return "SACD 30n" }
         guard selectedTab == 1 else { return session.playerName }
         guard let route = libraryPath.last else { return "Library" }
         return route.screenTitle
@@ -139,6 +141,12 @@ struct RemoteControlView: View {
                 .opacity(selectedTab == 1 ? 1 : 0)
                 .allowsHitTesting(selectedTab == 1)
                 .accessibilityHidden(selectedTab != 1)
+
+            // Marantz SACD 30n remote (github.com/mrnoh99/SACD30N, SACD30nKit).
+            SACD30nRemoteView()
+                .opacity(selectedTab == 2 ? 1 : 0)
+                .allowsHitTesting(selectedTab == 2)
+                .accessibilityHidden(selectedTab != 2)
         }
         .clipped()
         // Opening Now Playing here opens it on the player too.

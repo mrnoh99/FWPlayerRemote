@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// Floating Now Playing / Library switcher — liquid-glass capsule pinned above
+/// Floating Now Playing / Library / Remote switcher — liquid-glass capsule pinned above
 /// navigation content (including library folder pushes).
 struct FloatingRemotePanel: View {
     @Binding var selectedTab: Int
@@ -9,6 +9,8 @@ struct FloatingRemotePanel: View {
         HStack(spacing: 4) {
             tabButton(title: "Now Playing", systemImage: "play.circle", tag: 0)
             tabButton(title: "Library", systemImage: "music.note.list", tag: 1)
+            // SACD 30n remote (SACD30nKit) — controls the Marantz player directly.
+            tabButton(title: "Remote", systemImage: "av.remote", tag: 2)
         }
         .padding(4)
         .background { liquidGlassCapsule }
@@ -62,8 +64,9 @@ struct FloatingRemotePanel: View {
                     .font(.system(size: 15, weight: .semibold))
                 Text(title)
                     .font(.subheadline.weight(.semibold))
+                    .lineLimit(1)
             }
-            .padding(.horizontal, 16)
+            .padding(.horizontal, 12)
             .padding(.vertical, 10)
             .foregroundStyle(selectedTab == tag ? Color.white : Color.primary)
             .background {

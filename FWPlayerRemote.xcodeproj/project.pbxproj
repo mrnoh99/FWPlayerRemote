@@ -7,6 +7,7 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		5AC0D30E00000000000000A1 /* SACD30nKit in Frameworks */ = {isa = PBXBuildFile; productRef = 5AC0D30E00000000000000A2 /* SACD30nKit */; };
 		1BF0A702A58A48478EEB2878 /* RemoteProtocol.swift in Sources */ = {
 			isa = PBXBuildFile;
 			fileRef = 3A325C97CAD04371AB640EC6 /* RemoteProtocol.swift */;
@@ -186,6 +187,7 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				5AC0D30E00000000000000A1 /* SACD30nKit in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -303,6 +305,9 @@
 			dependencies = (
 			);
 			name = FWPlayerRemote;
+			packageProductDependencies = (
+				5AC0D30E00000000000000A2 /* SACD30nKit */,
+			);
 			productName = FWPlayerRemote;
 			productReference = 45C7BD4B1F984282A27EC9D2 /* FWPlayerRemote.app */;
 			productType = "com.apple.product-type.application";
@@ -332,6 +337,9 @@
 				ko,
 			);
 			mainGroup = 3B8B836F47274534AA1032E0;
+			packageReferences = (
+				5AC0D30E00000000000000A3 /* XCRemoteSwiftPackageReference "SACD30N" */,
+			);
 			productRefGroup = 5CF400EE5BE84DEAB16D3431 /* Products */;
 			projectDirPath = "";
 			projectRoot = "";
@@ -411,7 +419,7 @@
 				CLANG_WARN_UNREACHABLE_CODE = YES;
 				CODE_SIGN_STYLE = Automatic;
 				COPY_PHASE_STRIP = NO;
-				CURRENT_PROJECT_VERSION = 15;
+				CURRENT_PROJECT_VERSION = 16;
 				DEBUG_INFORMATION_FORMAT = dwarf;
 				DEVELOPMENT_TEAM = "";
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
@@ -500,7 +508,7 @@
 				CLANG_WARN_UNREACHABLE_CODE = YES;
 				CODE_SIGN_STYLE = Automatic;
 				COPY_PHASE_STRIP = NO;
-				CURRENT_PROJECT_VERSION = 15;
+				CURRENT_PROJECT_VERSION = 16;
 				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
 				DEVELOPMENT_TEAM = "";
 				ENABLE_NS_ASSERTIONS = NO;
@@ -571,6 +579,25 @@
 		};
 /* End XCConfigurationList section */
 
+
+/* Begin XCRemoteSwiftPackageReference section */
+		5AC0D30E00000000000000A3 /* XCRemoteSwiftPackageReference "SACD30N" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/mrnoh99/SACD30N";
+			requirement = {
+				branch = main;
+				kind = branch;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		5AC0D30E00000000000000A2 /* SACD30nKit */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 5AC0D30E00000000000000A3 /* XCRemoteSwiftPackageReference "SACD30N" */;
+			productName = SACD30nKit;
+		};
+/* End XCSwiftPackageProductDependency section */
 	};
 	rootObject = 16B2B52971A24F378D408496 /* Project object */;
 }

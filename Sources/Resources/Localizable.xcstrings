@@ -661,6 +661,16 @@
         }
       }
     },
+    "Remote": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "리모컨"
+          }
+        }
+      }
+    },
     "Remove": {
       "localizations": {
         "ko": {

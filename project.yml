@@ -8,10 +8,16 @@ options:
 settings:
   base:
     MARKETING_VERSION: "1.0"
-    CURRENT_PROJECT_VERSION: "15"
+    CURRENT_PROJECT_VERSION: "16"
     SWIFT_VERSION: "5.9"
     DEVELOPMENT_TEAM: ""
     CODE_SIGN_STYLE: Automatic
+
+packages:
+  # Marantz SACD 30n remote (Remote tab)
+  SACD30nKit:
+    url: https://github.com/mrnoh99/SACD30N
+    branch: main
 
 targets:
   FWPlayerRemote:
@@ -20,6 +26,8 @@ targets:
     deploymentTarget: "17.0"
     sources:
       - path: Sources
+    dependencies:
+      - package: SACD30nKit
     entitlements:
       path: Support/FWPlayerRemote.entitlements
     info:
