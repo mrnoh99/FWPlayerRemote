@@ -98,7 +98,7 @@ struct RemoteControlView: View {
                 }
             }
             .onChange(of: session.status) { _, new in
-                if new == .connected { pin = "" }
+                if new == .connected { pin = RemoteSession.fixedPIN }
             }
             .onChange(of: libraryPath) { _, _ in
                 clearLocateFocusIfNeeded()
@@ -478,7 +478,7 @@ struct RemoteControlView: View {
 
     // MARK: - PIN pairing
 
-    @State private var pin = ""
+    @State private var pin = RemoteSession.fixedPIN
     private static let pinLength = 4
     @FocusState private var pinFocused: Bool
 
