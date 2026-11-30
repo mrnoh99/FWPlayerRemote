@@ -8,7 +8,7 @@ options:
 settings:
   base:
     MARKETING_VERSION: "1.0"
-    CURRENT_PROJECT_VERSION: "21"
+    CURRENT_PROJECT_VERSION: "22"
     SWIFT_VERSION: "5.9"
     DEVELOPMENT_TEAM: ""
     CODE_SIGN_STYLE: Automatic
@@ -17,7 +17,7 @@ packages:
   # Marantz SACD 30n remote (Remote tab)
   SACD30nKit:
     url: https://github.com/mrnoh99/SACD30N
-    revision: a8b137a95bc2c40094450d43bcdf7bf66b36a40d   # SACD30N 의 리모컨을 바꿀 때마다 이 값을 갱신한다
+    revision: e9a08156ae997d3629c95dc5aa863c9973368bd9   # SACD30N 의 리모컨을 바꿀 때마다 이 값을 갱신한다
 
 targets:
   FWPlayerRemote:
