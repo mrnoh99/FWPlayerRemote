@@ -93,7 +93,7 @@ final class RemoteSession: ObservableObject {
     private var reconnectTask: Task<Void, Never>?
     private var reconnectDelay: TimeInterval = 1
     private var isBackgrounded = false
-    /// When we last received any message; if the link goes silent past the
+    /// When we last received anything; if the link goes silent past the
     /// server's keepalive interval it's dead, so we reconnect.
     private var lastMessageDate = Date()
     private var staleMonitorTask: Task<Void, Never>?
@@ -137,8 +137,9 @@ final class RemoteSession: ObservableObject {
     }
 
     func connect() {
+        // What was on screen stays until the player sends it again, so a reconnect doesn't
+        // blank the screen or lose the folders and covers already loaded.
         teardown()
-        resetCachedData()
         status = .connecting
         authError = nil
         needsPINEntry = false
@@ -184,6 +185,8 @@ final class RemoteSession: ObservableObject {
         link.onMessage = { [weak self] message in
             self?.handle(message)
         }
+        // Part of a large message counts too: a slow link isn't a dead one.
+        link.onActivity = { [weak self] in self?.lastMessageDate = Date() }
         self.link = link
         lastMessageDate = Date()
         link.start()
@@ -249,6 +252,8 @@ final class RemoteSession: ObservableObject {
     /// down in the background, so re-establish a fresh connection.
     func appDidBecomeActive() {
         isBackgrounded = false
+        // Coming back from Control Center or a notification: the link never went down.
+        if link != nil, status == .connected, Date().timeIntervalSince(lastMessageDate) < 4 { return }
         if hasSavedPIN {
             reconnect()
         } else {
@@ -324,6 +329,7 @@ final class RemoteSession: ObservableObject {
         // to .disconnected mid-reconnect.
         link?.onStateChange = nil
         link?.onMessage = nil
+        link?.onActivity = nil
         link?.cancel()
         link = nil
     }
@@ -353,7 +359,8 @@ final class RemoteSession: ObservableObject {
                 requestLibrary()
             } else {
                 pendingPIN = nil
-                PairedPINStore.remove(for: playerID)
+                // A lockout says nothing about the PIN itself, so keep the saved one then.
+                if result.message?.contains("Too many") != true { PairedPINStore.remove(for: playerID) }
                 authError = result.message ?? "Incorrect PIN."
                 needsPINEntry = true
                 status = .awaitingPIN

@@ -10,6 +10,23 @@ func nowPlayingSymbol(isCurrent: Bool, isPlaying: Bool) -> String {
     return isPlaying ? "speaker.wave.2.fill" : "pause.fill"
 }
 
+/// A track's title over its composer/work/artist line, when there is one.
+struct TwoLineTitle: View {
+    let title: String
+    var subtitle: String?
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 2) {
+            Text(verbatim: title)
+            if let subtitle {
+                Text(verbatim: subtitle).font(.caption).foregroundStyle(.secondary)
+            }
+        }
+        .lineLimit(1)
+        .frame(maxWidth: .infinity, alignment: .leading)
+    }
+}
+
 /// A folder location pushed onto the library's navigation stack. Hashable so the
 /// stack can be driven (and restored) programmatically — e.g. by "Locate File".
 struct RemoteFolderRoute: Hashable {
@@ -60,32 +77,23 @@ struct LibraryView: View {
         Group {
             if let library = session.library {
                 List {
-                    Section("Playback") {
-                        Button {
-                            onOpen(.queue)
-                        } label: {
-                            HStack {
-                                Label("Queue", systemImage: "list.bullet")
-                                Spacer()
-                                if let count = session.state?.queue.count, count > 0 {
-                                    Text("\(count)").foregroundStyle(.secondary)
-                                }
+                    Section {
+                        LazyVGrid(columns: [GridItem(.flexible(), spacing: 10), GridItem(.flexible(), spacing: 10)],
+                                  spacing: 10) {
+                            LibraryTile(title: Text("Queue"), systemImage: "list.bullet", color: .blue,
+                                        count: session.state?.queue.count ?? 0) { onOpen(.queue) }
+                            LibraryTile(title: Text("History"), systemImage: "clock.arrow.circlepath", color: .orange,
+                                        count: session.history.count) { onOpen(.history) }
+                            ForEach(library.playlists.filter { Self.isBuiltIn($0) }) { playlist in
+                                let isFavorites = playlist.id == fwFavoritesPlaylistID
+                                LibraryTile(title: Text(verbatim: playlist.name),
+                                            systemImage: isFavorites ? "star.fill" : "checkmark.circle",
+                                            color: isFavorites ? .yellow : .green,
+                                            count: playlist.tracks.count) { onOpen(.playlist(playlist)) }
                             }
                         }
-                        .tint(.primary)
-
-                        Button {
-                            onOpen(.history)
-                        } label: {
-                            HStack {
-                                Label("History", systemImage: "clock.arrow.circlepath")
-                                Spacer()
-                                if !session.history.isEmpty {
-                                    Text("\(session.history.count)").foregroundStyle(.secondary)
-                                }
-                            }
-                        }
-                        .tint(.primary)
+                        .listRowInsets(EdgeInsets())
+                        .listRowBackground(Color.clear)
                     }
 
                     if !library.sources.isEmpty {
@@ -96,7 +104,7 @@ struct LibraryView: View {
                                         RemoteFolderRoute(sourceID: source.id, path: "", title: source.displayName)
                                     ))
                                 } label: {
-                                    Label(source.displayName, systemImage: source.symbolName)
+                                    LibraryRow(title: source.displayName, systemImage: source.symbolName, color: .accentColor)
                                 }
                                 .tint(.primary)
                             }
@@ -109,32 +117,26 @@ struct LibraryView: View {
                         } label: {
                             Label("New Playlist…", systemImage: "plus")
                         }
-                        ForEach(library.playlists) { playlist in
+                        ForEach(library.playlists.filter { !Self.isBuiltIn($0) }) { playlist in
                             Button {
                                 onOpen(.playlist(playlist))
                             } label: {
-                                HStack {
-                                    Label(playlist.name, systemImage: "music.note.list")
-                                    Spacer()
-                                    Text("\(playlist.tracks.count)")
-                                        .foregroundStyle(.secondary)
-                                }
+                                LibraryRow(title: playlist.name, systemImage: "music.note.list", color: .purple,
+                                           count: playlist.tracks.count)
                             }
                             .tint(.primary)
                             .swipeActions(edge: .trailing, allowsFullSwipe: false) {
-                                if playlist.id != fwFavoritesPlaylistID && playlist.id != fwPlayedPlaylistID {
-                                    Button(role: .destructive) {
-                                        session.deletePlaylist(playlist.id)
-                                    } label: {
-                                        Label("Delete", systemImage: "trash")
-                                    }
-                                    Button {
-                                        session.playlistPrompt = .rename(id: playlist.id, current: playlist.name)
-                                    } label: {
-                                        Label("Rename", systemImage: "pencil")
-                                    }
-                                    .tint(.orange)
+                                Button(role: .destructive) {
+                                    session.deletePlaylist(playlist.id)
+                                } label: {
+                                    Label("Delete", systemImage: "trash")
                                 }
+                                Button {
+                                    session.playlistPrompt = .rename(id: playlist.id, current: playlist.name)
+                                } label: {
+                                    Label("Rename", systemImage: "pencil")
+                                }
+                                .tint(.orange)
                             }
                         }
                     }
@@ -146,6 +148,79 @@ struct LibraryView: View {
         }
         .onAppear { session.requestLibrary() }
         .refreshable { session.requestLibrary() }
+    }
+
+    /// Favorites and Played have their own tiles and can't be renamed or deleted.
+    private static func isBuiltIn(_ playlist: RemotePlaylist) -> Bool {
+        playlist.id == fwFavoritesPlaylistID || playlist.id == fwPlayedPlaylistID
+    }
+}
+
+/// A large shortcut at the top of the library: icon, name and how many tracks it holds.
+private struct LibraryTile: View {
+    let title: Text
+    let systemImage: String
+    let color: Color
+    let count: Int
+    let action: () -> Void
+
+    var body: some View {
+        Button {
+            Haptics.selection()
+            action()
+        } label: {
+            VStack(alignment: .leading, spacing: 10) {
+                HStack {
+                    Image(systemName: systemImage)
+                        .font(.system(size: 20, weight: .semibold))
+                        .foregroundStyle(color)
+                        .frame(height: 24)
+                    Spacer(minLength: 0)
+                    if count > 0 {
+                        Text(verbatim: "\(count)")
+                            .font(.title3.bold().monospacedDigit())
+                            .foregroundStyle(.secondary)
+                    }
+                }
+                title
+                    .font(.subheadline.weight(.semibold))
+                    .foregroundStyle(.primary)
+                    .lineLimit(1)
+            }
+            .padding(14)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .background(Color(uiColor: .secondarySystemGroupedBackground),
+                        in: RoundedRectangle(cornerRadius: 14, style: .continuous))
+            .contentShape(Rectangle())
+        }
+        .buttonStyle(PressScaleStyle())
+    }
+}
+
+/// A source or playlist: a coloured icon tile, the name, and a chevron.
+private struct LibraryRow: View {
+    let title: String
+    let systemImage: String
+    let color: Color
+    var count: Int?
+
+    var body: some View {
+        HStack(spacing: 12) {
+            Image(systemName: systemImage)
+                .font(.system(size: 15, weight: .semibold))
+                .foregroundStyle(color)
+                .frame(width: 32, height: 32)
+                .background(color.opacity(0.18), in: RoundedRectangle(cornerRadius: 8, style: .continuous))
+            Text(verbatim: title).lineLimit(1)
+            Spacer(minLength: 0)
+            if let count {
+                Text(verbatim: "\(count)").foregroundStyle(.secondary).monospacedDigit()
+            }
+            Image(systemName: "chevron.right")
+                .font(.caption.weight(.semibold))
+                .foregroundStyle(.tertiary)
+        }
+        .contentShape(Rectangle())
     }
 }
 
@@ -162,105 +237,114 @@ struct QueueBrowseView: View {
     var body: some View {
         Group {
             if let state = session.state, !state.queue.isEmpty {
-                List {
-                    ForEach(Array(state.queue.enumerated()), id: \.offset) { index, track in
-                        HStack(spacing: 8) {
-                            if let qt = queueTrack(track) {
-                                FavoriteStarButton(session: session, track: qt)
-                            }
-                            Button {
-                                session.play(index: index)
-                            } label: {
-                                HStack(spacing: 8) {
-                                    Group {
-                                        if index == state.currentIndex {
-                                            Image(systemName: session.isPlaying ? "speaker.wave.2.fill" : "pause.fill")
-                                                .foregroundStyle(.tint)
-                                        } else {
-                                            Text("\(index + 1)").foregroundStyle(.secondary)
+                ScrollViewReader { proxy in
+                    List {
+                        ForEach(Array(state.queue.enumerated()), id: \.offset) { index, track in
+                            HStack(spacing: 8) {
+                                if let qt = queueTrack(track) {
+                                    FavoriteStarButton(session: session, track: qt)
+                                }
+                                Button {
+                                    session.play(index: index)
+                                } label: {
+                                    HStack(spacing: 8) {
+                                        Group {
+                                            if index == state.currentIndex {
+                                                Image(systemName: session.isPlaying ? "speaker.wave.2.fill" : "pause.fill")
+                                                    .foregroundStyle(.tint)
+                                            } else {
+                                                Text("\(index + 1)").foregroundStyle(.secondary)
+                                            }
                                         }
+                                        .font(.caption)
+                                        .frame(width: 24, alignment: .center)
+                                        TwoLineTitle(title: track.title, subtitle: track.artistLine)
                                     }
-                                    .font(.caption)
-                                    .frame(width: 24, alignment: .center)
-                                    Text(track.title).lineLimit(1)
-                                        .frame(maxWidth: .infinity, alignment: .leading)
-                                }
-                                .contentShape(Rectangle())
-                            }
-                            .tint(.primary)
-
-                            if !editMode.isEditing {
-                                Image(systemName: "line.3.horizontal")
-                                    .foregroundStyle(.secondary)
-                                    .frame(width: 30, height: 44)
                                     .contentShape(Rectangle())
-                                    .reorderGrip(index: index, dragging: $draggingRow, title: track.title)
-                            }
+                                }
+                                .tint(.primary)
 
-                            VStack(spacing: 0) {
-                                Button { session.moveQueue(from: IndexSet(integer: index), to: index - 1) } label: {
-                                    Image(systemName: "chevron.up").frame(width: 32, height: 22).contentShape(Rectangle())
+                                if !editMode.isEditing {
+                                    Image(systemName: "line.3.horizontal")
+                                        .foregroundStyle(.secondary)
+                                        .frame(width: 30, height: 44)
+                                        .contentShape(Rectangle())
+                                        .reorderGrip(index: index, dragging: $draggingRow, title: track.title)
                                 }
-                                .buttonStyle(.borderless)
-                                .disabled(index == 0)
-                                Button { session.moveQueue(from: IndexSet(integer: index), to: index + 2) } label: {
-                                    Image(systemName: "chevron.down").frame(width: 32, height: 22).contentShape(Rectangle())
-                                }
-                                .buttonStyle(.borderless)
-                                .disabled(index >= state.queue.count - 1)
-                            }
 
-                            Menu {
-                                Button { session.play(index: index) } label: {
-                                    Label("Play Now", systemImage: "play.fill")
-                                }
-                                Section {
+                                VStack(spacing: 0) {
                                     Button { session.moveQueue(from: IndexSet(integer: index), to: index - 1) } label: {
-                                        Label("Move Up", systemImage: "arrow.up")
+                                        Image(systemName: "chevron.up").frame(width: 32, height: 22).contentShape(Rectangle())
                                     }
+                                    .buttonStyle(.borderless)
                                     .disabled(index == 0)
                                     Button { session.moveQueue(from: IndexSet(integer: index), to: index + 2) } label: {
-                                        Label("Move Down", systemImage: "arrow.down")
+                                        Image(systemName: "chevron.down").frame(width: 32, height: 22).contentShape(Rectangle())
                                     }
+                                    .buttonStyle(.borderless)
                                     .disabled(index >= state.queue.count - 1)
                                 }
-                                if let qt = queueTrack(track) {
-                                    AddToFavoritesButton(session: session, track: qt)
-                                    AddToPlaylistMenu(session: session, track: qt)
-                                }
-                                if track.sourceID != nil, let onLocate {
-                                    Button { onLocate(track) } label: {
-                                        Label("Locate File", systemImage: "folder")
+
+                                Menu {
+                                    Button { session.play(index: index) } label: {
+                                        Label("Play Now", systemImage: "play.fill")
                                     }
-                                }
-                                Button(role: .destructive) {
-                                    session.removeFromQueue(at: index)
+                                    Section {
+                                        Button { session.moveQueue(from: IndexSet(integer: index), to: index - 1) } label: {
+                                            Label("Move Up", systemImage: "arrow.up")
+                                        }
+                                        .disabled(index == 0)
+                                        Button { session.moveQueue(from: IndexSet(integer: index), to: index + 2) } label: {
+                                            Label("Move Down", systemImage: "arrow.down")
+                                        }
+                                        .disabled(index >= state.queue.count - 1)
+                                    }
+                                    if let qt = queueTrack(track) {
+                                        AddToFavoritesButton(session: session, track: qt)
+                                        AddToPlaylistMenu(session: session, track: qt)
+                                    }
+                                    if track.sourceID != nil, let onLocate {
+                                        Button { onLocate(track) } label: {
+                                            Label("Locate File", systemImage: "folder")
+                                        }
+                                    }
+                                    Button(role: .destructive) {
+                                        session.removeFromQueue(at: index)
+                                    } label: {
+                                        Label("Remove from Queue", systemImage: "trash")
+                                    }
                                 } label: {
-                                    Label("Remove from Queue", systemImage: "trash")
+                                    Image(systemName: "ellipsis")
+                                        .foregroundStyle(.secondary)
+                                        .frame(width: 36, height: 40)
+                                        .contentShape(Rectangle())
                                 }
-                            } label: {
-                                Image(systemName: "ellipsis")
-                                    .foregroundStyle(.secondary)
-                                    .frame(width: 36, height: 40)
-                                    .contentShape(Rectangle())
+                                .buttonStyle(.borderless)
                             }
-                            .buttonStyle(.borderless)
+                            .listRowBackground(index == state.currentIndex
+                                               ? Color.accentColor.opacity(0.15) : nil)
+                            // Touch and hold, then drag to reorder (no Edit mode needed).
+                            .reorderDropTarget(index: index, dragging: $draggingRow) { from, to in
+                                session.moveQueue(from: IndexSet(integer: from), to: to)
+                            }
                         }
-                        .listRowBackground(index == state.currentIndex
-                                           ? Color.accentColor.opacity(0.15) : nil)
-                        // Touch and hold, then drag to reorder (no Edit mode needed).
-                        .reorderDropTarget(index: index, dragging: $draggingRow) { from, to in
-                            session.moveQueue(from: IndexSet(integer: from), to: to)
+                        .onMove { offsets, destination in
+                            session.moveQueue(from: offsets, to: destination)
+                        }
+                        .onDelete { offsets in
+                            session.removeFromQueue(at: offsets)
                         }
                     }
-                    .onMove { offsets, destination in
-                        session.moveQueue(from: offsets, to: destination)
-                    }
-                    .onDelete { offsets in
-                        session.removeFromQueue(at: offsets)
+                    .environment(\.editMode, $editMode)
+                    .onAppear {
+                        // Open at the track that's playing instead of the top of a long queue.
+                        guard let current = state.currentIndex else { return }
+                        Task { @MainActor in
+                            try? await Task.sleep(nanoseconds: 80_000_000)
+                            proxy.scrollTo(current, anchor: .center)
+                        }
                     }
                 }
-                .environment(\.editMode, $editMode)
             } else {
                 ContentUnavailableView("Queue is Empty", systemImage: "list.bullet",
                                        description: Text("Add music from the Library to build the queue."))
@@ -315,9 +399,7 @@ struct HistoryBrowseView: View {
                                 HStack(spacing: 8) {
                                     Image(systemName: nowPlayingSymbol(isCurrent: isCurrent, isPlaying: session.isPlaying))
                                         .foregroundStyle(isCurrent ? AnyShapeStyle(.tint) : AnyShapeStyle(.secondary))
-                                    Text(track.title)
-                                        .lineLimit(1)
-                                        .frame(maxWidth: .infinity, alignment: .leading)
+                                    TwoLineTitle(title: track.title, subtitle: track.artistLine)
                                 }
                             }
                             .tint(.primary)
@@ -660,7 +742,9 @@ struct FolderBrowseView: View {
                     .frame(maxWidth: .infinity, maxHeight: .infinity)
             }
         }
-        .task(id: path) {
+        // Asks again after a reconnect, in case the link dropped before the folder arrived.
+        .task(id: session.status == .connected ? path : nil) {
+            guard session.status == .connected else { return }
             // Retry a few times: if a browse request or its reply is dropped the
             // folder would otherwise stay stuck on "Loading…".
             for attempt in 0..<4 {
@@ -699,7 +783,7 @@ struct FolderBrowseView: View {
                             session.lastOpenedChild[childKey] = item.path
                             onOpenFolder(RemoteFolderRoute(sourceID: sourceID, path: item.path, title: item.name))
                         } label: {
-                            Label(item.name, systemImage: "folder")
+                            LibraryRow(title: item.name, systemImage: "folder.fill", color: .accentColor)
                         }
                         .tint(.primary)
                         .id(item.path)

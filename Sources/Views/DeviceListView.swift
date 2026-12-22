@@ -43,16 +43,20 @@ struct DeviceListView: View {
             NavigationLink {
                 RemoteControlView(session: sessionStore.session(for: player))
             } label: {
-                Label {
-                    VStack(alignment: .leading, spacing: 2) {
-                        Text(player.name).font(.body.weight(.medium))
+                HStack(spacing: 14) {
+                    Image(systemName: "hifispeaker.2.fill")
+                        .font(.system(size: 22))
+                        .foregroundStyle(.white)
+                        .frame(width: 52, height: 52)
+                        .background(Color.accentColor.gradient,
+                                    in: RoundedRectangle(cornerRadius: 13, style: .continuous))
+                    VStack(alignment: .leading, spacing: 3) {
+                        Text(player.name).font(.headline).lineLimit(1)
                         Text("Tap to control")
-                            .font(.caption).foregroundStyle(.secondary)
+                            .font(.subheadline).foregroundStyle(.secondary)
                     }
-                } icon: {
-                    Image(systemName: "hifispeaker.fill")
-                        .foregroundStyle(.tint)
                 }
+                .padding(.vertical, 8)
             }
         }
     }

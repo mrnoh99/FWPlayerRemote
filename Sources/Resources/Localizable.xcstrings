@@ -131,6 +131,16 @@
         }
       }
     },
+    "Composer": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "작곡가"
+          }
+        }
+      }
+    },
     "Connect": {
       "localizations": {
         "ko": {
@@ -221,22 +231,22 @@
         }
       }
     },
-    "Delete All Tracks…": {
-      "localizations": {
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "모든 트랙 삭제…"
-          }
-        }
-      }
-    },
     "Delete all tracks?": {
       "localizations": {
         "ko": {
           "stringUnit": {
             "state": "translated",
             "value": "모든 트랙을 삭제할까요?"
+          }
+        }
+      }
+    },
+    "Delete All Tracks…": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "모든 트랙 삭제…"
           }
         }
       }
@@ -301,12 +311,42 @@
         }
       }
     },
-    "Enter the 4-digit PIN shown on %@ under Remote. You only need to do this once.": {
+    "Enter the 4-digit PIN shown on %@ in Settings under Remote. You only need to do this once.": {
       "localizations": {
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@의 리모트 항목에 표시된 4자리 PIN을 입력하세요. 한 번만 입력하면 됩니다."
+            "value": "%@의 설정 → 리모트에 표시된 4자리 PIN을 입력하세요. 한 번만 입력하면 됩니다."
+          }
+        }
+      }
+    },
+    "File": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "파일"
+          }
+        }
+      }
+    },
+    "Folder": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "폴더"
+          }
+        }
+      }
+    },
+    "Format": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "형식"
           }
         }
       }
@@ -411,6 +451,16 @@
         }
       }
     },
+    "More": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "더 보기"
+          }
+        }
+      }
+    },
     "Move Down": {
       "localizations": {
         "ko": {
@@ -441,6 +491,36 @@
         }
       }
     },
+    "Next": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "다음"
+          }
+        }
+      }
+    },
+    "Next Track": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "다음 곡"
+          }
+        }
+      }
+    },
+    "No folders or playable audio files here.": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "폴더나 재생할 수 있는 오디오 파일이 없습니다."
+          }
+        }
+      }
+    },
     "No History": {
       "localizations": {
         "ko": {
@@ -457,16 +537,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "가사 없음"
-          }
-        }
-      }
-    },
-    "No folders or playable audio files here.": {
-      "localizations": {
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "폴더나 재생할 수 있는 오디오 파일이 없습니다."
           }
         }
       }
@@ -501,12 +571,42 @@
         }
       }
     },
+    "Nothing Playing": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "재생 중인 곡 없음"
+          }
+        }
+      }
+    },
     "Now Playing": {
       "localizations": {
         "ko": {
           "stringUnit": {
             "state": "translated",
             "value": "지금 재생 중"
+          }
+        }
+      }
+    },
+    "Pause": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "일시정지"
+          }
+        }
+      }
+    },
+    "Play": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "재생"
           }
         }
       }
@@ -531,6 +631,16 @@
         }
       }
     },
+    "Play from Here": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "여기부터 재생"
+          }
+        }
+      }
+    },
     "Play Next": {
       "localizations": {
         "ko": {
@@ -547,16 +657,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "지금 재생"
-          }
-        }
-      }
-    },
-    "Play from Here": {
-      "localizations": {
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "여기부터 재생"
           }
         }
       }
@@ -587,6 +687,26 @@
           "stringUnit": {
             "state": "translated",
             "value": "플레이리스트"
+          }
+        }
+      }
+    },
+    "Position": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "재생 위치"
+          }
+        }
+      }
+    },
+    "Previous Track": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "이전 곡"
           }
         }
       }
@@ -721,12 +841,32 @@
         }
       }
     },
+    "Repeat": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "반복"
+          }
+        }
+      }
+    },
     "Searching…": {
       "localizations": {
         "ko": {
           "stringUnit": {
             "state": "translated",
             "value": "검색 중…"
+          }
+        }
+      }
+    },
+    "Shuffle": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "셔플"
           }
         }
       }
@@ -817,6 +957,26 @@
           "stringUnit": {
             "state": "translated",
             "value": "출처: %@"
+          }
+        }
+      }
+    },
+    "Volume": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "음량"
+          }
+        }
+      }
+    },
+    "Work": {
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "작품"
           }
         }
       }

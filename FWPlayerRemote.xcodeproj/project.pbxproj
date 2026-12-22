@@ -60,6 +60,14 @@
 			isa = PBXBuildFile;
 			fileRef = 607DF4E2A5F64C3BBADD28BC /* Haptics.swift */;
 		};
+		654B44191A76C252D2C6AF08 /* NowPlayingScreen.swift in Sources */ = {
+			isa = PBXBuildFile;
+			fileRef = 20DA732CDF642D1056146E23 /* NowPlayingScreen.swift */;
+		};
+		15D31D5F2D8ABA0C8326A579 /* PlayerStyle.swift in Sources */ = {
+			isa = PBXBuildFile;
+			fileRef = 37C31A5BA508182C48ABBB6E /* PlayerStyle.swift */;
+		};
 		E4D96E2BF20C48C2A9CD6E2A /* DeviceListView.swift in Sources */ = {
 			isa = PBXBuildFile;
 			fileRef = 46E4F0D8FB2B4AFD8F6C32C1 /* DeviceListView.swift */;
@@ -118,6 +126,18 @@
 			isa = PBXFileReference;
 			lastKnownFileType = sourcecode.swift;
 			path = Haptics.swift;
+			sourceTree = "<group>";
+		};
+		20DA732CDF642D1056146E23 /* NowPlayingScreen.swift */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = NowPlayingScreen.swift;
+			sourceTree = "<group>";
+		};
+		37C31A5BA508182C48ABBB6E /* PlayerStyle.swift */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = PlayerStyle.swift;
 			sourceTree = "<group>";
 		};
 		73335A79405747C08C834B03 /* Assets.xcassets */ = {
@@ -220,6 +240,8 @@
 				46E4F0D8FB2B4AFD8F6C32C1 /* DeviceListView.swift */,
 				BD035224642F4C1DACA50CBF /* FloatingRemotePanel.swift */,
 				607DF4E2A5F64C3BBADD28BC /* Haptics.swift */,
+				20DA732CDF642D1056146E23 /* NowPlayingScreen.swift */,
+				37C31A5BA508182C48ABBB6E /* PlayerStyle.swift */,
 				5CAA552EFF6E41DAA148DCA5 /* RemoteControlView.swift */,
 			);
 			name = Views;
@@ -378,6 +400,8 @@
 				E4D96E2BF20C48C2A9CD6E2A /* DeviceListView.swift in Sources */,
 				6F1EEDBF078F4264928C9B4E /* FloatingRemotePanel.swift in Sources */,
 				CBB6A74EE46E4925910584B7 /* Haptics.swift in Sources */,
+				654B44191A76C252D2C6AF08 /* NowPlayingScreen.swift in Sources */,
+				15D31D5F2D8ABA0C8326A579 /* PlayerStyle.swift in Sources */,
 				A2AFF5F9CD6B46F1BEFD5A2F /* RemoteControlView.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -419,7 +443,7 @@
 				CLANG_WARN_UNREACHABLE_CODE = YES;
 				CODE_SIGN_STYLE = Automatic;
 				COPY_PHASE_STRIP = NO;
-				CURRENT_PROJECT_VERSION = 24;
+				CURRENT_PROJECT_VERSION = 25;
 				DEBUG_INFORMATION_FORMAT = dwarf;
 				DEVELOPMENT_TEAM = "";
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
@@ -508,7 +532,7 @@
 				CLANG_WARN_UNREACHABLE_CODE = YES;
 				CODE_SIGN_STYLE = Automatic;
 				COPY_PHASE_STRIP = NO;
-				CURRENT_PROJECT_VERSION = 24;
+				CURRENT_PROJECT_VERSION = 25;
 				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
 				DEVELOPMENT_TEAM = "";
 				ENABLE_NS_ASSERTIONS = NO;

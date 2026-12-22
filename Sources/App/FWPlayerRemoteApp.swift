@@ -11,6 +11,8 @@ struct FWPlayerRemoteApp: App {
                 .environmentObject(browser)
                 .environmentObject(sessionStore)
                 .onAppear { browser.start() }
+                // Dark throughout, to go with the cover-tinted Now Playing screen.
+                .preferredColorScheme(.dark)
         }
     }
 }
